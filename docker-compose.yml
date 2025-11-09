@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: credential-wallet-backend
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - JWT_SECRET=${JWT_SECRET:-default-secret-key-change-in-production}
+      - FRONTEND_URL=http://localhost:3000
+    volumes:
+      - ./backend/data:/app/data
+    restart: unless-stopped
+    networks:
+      - credential-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - REACT_APP_API_URL=http://localhost:3001
+    container_name: credential-wallet-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - credential-network
+
+networks:
+  credential-network:
+    driver: bridge
+

@@ -1,0 +1,26 @@
+{
+  "name": "credential-wallet",
+  "version": "1.0.0",
+  "description": "Verifiable Credential Wallet - Fullstack Application",
+  "private": true,
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "start:backend": "cd backend && npm run start:dev",
+    "start:frontend": "cd frontend && npm start",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up",
+    "docker:down": "docker-compose down"
+  },
+  "keywords": [
+    "verifiable-credentials",
+    "wallet",
+    "nestjs",
+    "react"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+
+
